@@ -1,0 +1,133 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Ordering and Billing System</title>
+</head>
+<body>
+
+    <h1>Restaurant Food Ordering and Billing System</h1>
+
+    <script>
+
+        let foodItems = [
+            {id: 1, name: "Pizza", price: 250, available: true},
+            {id: 2, name: "Burger", price: 150, available: true},
+            {id: 3, name: "Pasta", price: 180, available: true},
+            {id: 4, name: "Sandwich", price: 100, available: false},
+            {id: 5, name: "French Fries", price: 120, available: true}
+        ];
+
+        let a = 100;                         
+        let b = "Restaurant";                
+        let c = true;                        
+        let d = null;                      
+        let e;                           
+        let f = {name: "Rahul", age: 20};     
+        let g = ["Pizza", "Burger"];         
+
+        console.log("Number:", a);
+        console.log("String:", b);
+        console.log("Boolean:", c);
+        console.log("Null:", d);
+        console.log("Undefined:", e);
+        console.log("Object:", f);
+        console.log("Array:", g);
+
+       
+        let customerName = prompt("Enter Customer Name:");
+
+        let itemId = Number(prompt("Enter Food Item ID (1-5):"));
+
+        let quantity = Number(prompt("Enter Quantity:"));
+
+        
+        let isMember = confirm("Are you a registered member?");
+
+       
+        let selectedItem = foodItems.find(item => item.id === itemId);
+
+        console.log("Selected Food Item:", selectedItem);
+
+      
+        if (selectedItem && selectedItem.available &&
+            quantity > 0 && Number.isInteger(quantity)) {
+
+        
+            let availableNames = foodItems
+                .filter(item => item.available)
+                .map(item => item.name);
+
+            console.log("Available Food Items:", availableNames);
+
+          
+            let below200 = foodItems.filter(item => item.price < 200);
+
+            console.log("Food Items Below Rs.200:", below200);
+
+            console.log("Available Food Item Names and Prices:");
+
+            foodItems.forEach(item => {
+                if (item.available) {
+                    console.log(item.name, "Rs." + item.price);
+                }
+            });
+
+           
+            let totalMenuValue = foodItems.reduce(
+                (total, item) => total + item.price, 0
+            );
+
+            console.log("Total Value of Menu:", totalMenuValue);
+
+            let totalAmount = selectedItem.price * quantity;
+
+            let bill = 0;
+            bill += totalAmount;
+
+            console.log("Total Order Amount:", bill);
+
+            let amountCheck = bill >= 500;
+
+            let memberCheck = isMember === true;
+
+            let eligible = memberCheck && amountCheck;
+
+            console.log("Registered Member:", memberCheck);
+            console.log("Amount is Rs.500 or more:", amountCheck);
+            console.log("Member Eligible:", eligible);
+
+     
+            let discountRate = bill >= 500
+                ? (isMember ? 0.15 : 0.05)
+                : 0;
+
+            let discountAmount = bill * discountRate;
+
+            let finalAmount = bill - discountAmount;
+
+       
+            alert(
+                "===== FINAL FOOD BILL =====\n\n" +
+                "Customer Name: " + customerName + "\n" +
+                "Food Item: " + selectedItem.name + "\n" +
+                "Quantity: " + quantity + "\n" +
+                "Price: Rs." + selectedItem.price + "\n" +
+                "Total Amount: Rs." + bill.toFixed(2) + "\n" +
+                "Discount: Rs." + discountAmount.toFixed(2) + "\n" +
+                "Final Payable Amount: Rs." +
+                finalAmount.toFixed(2)
+            );
+
+            console.log("Discount:", discountAmount);
+            console.log("Final Amount:", finalAmount);
+
+        } else {
+            alert("Invalid Item ID, unavailable food item, or invalid quantity!");
+        }
+
+    </script>
+
+</body>
+</html>
