@@ -1,0 +1,132 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Billing System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: lightblue;
+            text-align: center;
+        }
+
+        .container {
+            background-color: white;
+            width: 400px;
+            margin: 80px auto;
+            padding: 25px;
+            border: 2px solid black;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        button {
+            background-color: green;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Shopping Billing System</h1>
+
+        <p>Click below to generate your bill.</p>
+
+        <button onclick="billing()">Generate Bill</button>
+
+    </div>
+
+    <script>
+
+        function billing() {
+
+            // Variables and data types
+            let customerName = prompt("Enter customer name:");
+
+            if (customerName === null || customerName.trim() === "") {
+                alert("Please enter a valid name.");
+                return;
+            }
+
+            let purchaseAmount = Number(prompt("Enter purchase amount:"));
+
+            if (!Number.isFinite(purchaseAmount) || purchaseAmount < 0) {
+                alert("Please enter a valid purchase amount.");
+                return;
+            }
+
+            let premiumMember = confirm("Are you a premium member?");
+
+            let discountAmount = 0;
+            let finalAmount = purchaseAmount;
+
+            // Other data types
+            let storeName = "Shopping Store";       // String
+            let isValid = true;                     // Boolean
+            let extraDetails = null;                // Null
+            let customerAddress;                    // Undefined
+
+            let customer = {
+                name: customerName,
+                amount: purchaseAmount
+            };                                      // Object
+
+            let items = ["Shirt", "Shoes", "Watch"]; // Array
+
+            // Comparison operator
+            let eligible = purchaseAmount >= 2000;
+
+            // Logical operator
+            let discountEligible = premiumMember && eligible;
+
+            // Ternary operator
+            let discountRate = eligible
+                ? (premiumMember ? 20 : 10)
+                : 0;
+
+            // Arithmetic operators
+            discountAmount = purchaseAmount * discountRate / 100;
+
+            // Assignment operator
+            finalAmount -= discountAmount;
+
+            // Display membership status
+            let membershipStatus = premiumMember
+                ? "Premium Member"
+                : "Regular Member";
+
+            // Final billing summary
+            alert(
+                "SHOPPING BILLING SUMMARY\n\n" +
+                "Store: " + storeName + "\n" +
+                "Customer Name: " + customerName + "\n" +
+                "Purchase Amount: Rs. " + purchaseAmount + "\n" +
+                "Membership: " + membershipStatus + "\n" +
+                "Eligible for Discount: " + eligible + "\n" +
+                "Premium and Eligible: " + discountEligible + "\n" +
+                "Discount Rate: " + discountRate + "%\n" +
+                "Discount Received: Rs. " + discountAmount + "\n" +
+                "Final Payable Amount: Rs. " + finalAmount
+            );
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AS Portfolio</title>
+  <link rel="stylesheet" href="style7.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-flex">
+      <a href="#home" class="logo">Aarav.dev</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">My Work</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <h1>Aarav Sharma</h1>
+      <p class="tagline">BCA (AI & ML) Student | Frontend Developer | Tech Freelancer</p>
+      <a href="#work" class="btn">Explore My Work</a>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="about-text">
+        I am a BCA (Artificial Intelligence & Machine Learning) student with a strong interest in
+        web design, Python programming, and data-driven applications. I enjoy turning simple ideas
+        into clean, functional websites and small tools. My goal is to keep building practical
+        projects, sharpen my core programming and problem-solving skills, and help clients create
+        clear and reliable online presence.
+      </p>
+    </div>
+  </section>
+
+  <section id="services" class="section alt-bg">
+    <div class="container">
+      <h2 class="section-title">Services</h2>
+      <div class="flex-grid">
+        <div class="card service-card">
+          <h3>Web Development</h3>
+          <p>Clean and responsive websites built with semantic HTML and modern CSS layouts.</p>
+        </div>
+        <div class="card service-card">
+          <h3>UI/UX Design</h3>
+          <p>Simple, user-friendly page layouts with clear typography and balanced spacing.</p>
+        </div>
+        <div class="card service-card">
+          <h3>Python & Data Scripts</h3>
+          <p>Basic automation scripts, data cleaning, and beginner-friendly ML prototypes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="section">
+    <div class="container">
+      <h2 class="section-title">My Work</h2>
+      <div class="flex-grid">
+        <div class="card project-card">
+          <img src="https://via.placeholder.com/400x220/1e3a5f/ffffff?text=Study+Planner+Site" alt="Student Study Planner">
+          <h3>Student Study Planner</h3>
+          <p>A clean landing page and weekly schedule layout designed for college students.</p>
+        </div>
+        <div class="card project-card">
+          <img src="https://via.placeholder.com/400x220/2b5876/ffffff?text=CSV+Data+Cleaner" alt="CSV Data Cleaner Tool">
+          <h3>CSV Data Cleaner</h3>
+          <p>A Python script using pandas to handle missing values and organize raw datasets.</p>
+        </div>
+        <div class="card project-card">
+          <img src="https://via.placeholder.com/400x220/3a6073/ffffff?text=Cafe+Menu+Page" alt="Local Cafe Website">
+          <h3>Local Cafe Website</h3>
+          <p>A simple menu showcase and contact page for a neighborhood coffee shop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="section alt-bg">
+    <div class="container">
+      <h2 class="section-title">Testimonials</h2>
+      <div class="flex-grid">
+        <div class="card testimonial-card">
+          <p class="quote">"Aarav delivered a neat and easy-to-navigate page for our small shop right on time."</p>
+          <p class="client-name">- Rohit Verma, Owner at Verma Stationery</p>
+        </div>
+        <div class="card testimonial-card">
+          <p class="quote">"Very cooperative and clear in communication. Our sample dataset was cleaned and formatted neatly."</p>
+          <p class="client-name">- Neha Kapoor, Project Coordinator</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="section-title">Contact Me</h2>
+      <form class="contact-form" action="#" method="post">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" placeholder="Project inquiry" required>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+        </div>
+
+        <button type="submit" class="button">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
