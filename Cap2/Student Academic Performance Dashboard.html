@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Academic Performance Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        .container {
+            background-color: white;
+            width: 75%;
+            margin: auto;
+            padding: 25px;
+            border: 2px solid darkblue;
+            border-radius: 15px;
+        }
+
+        .flexbox {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .section {
+            text-align: left;
+            width: 40%;
+            padding: 15px;
+            background-color: lightcyan;
+            border: 1px solid grey;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid grey;
+            border-radius: 5px;
+        }
+
+        input:hover, select:hover {
+            border-color: blue;
+        }
+
+        button {
+            background-color: darkblue;
+            color: white;
+            padding: 12px 25px;
+            margin: 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: blue;
+        }
+
+        #result {
+            background-color: lightyellow;
+            color: darkgreen;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+
+        #error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Academic Performance Dashboard</h1>
+
+    <div class="container">
+
+        <form onsubmit="calculatePerformance(); return false;">
+
+            <div class="flexbox">
+
+                <div class="section">
+
+                    <h2>Student Details</h2>
+
+                    <label>Student Name:</label><br>
+                    <input type="text" id="name"
+                           placeholder="Enter name" required>
+                    <br><br>
+
+                    <label>Student ID:</label><br>
+                    <input type="number" id="id"
+                           placeholder="Enter ID" required>
+                    <br><br>
+
+                    <label>Course:</label><br>
+
+                    <select id="course" required>
+                        <option value="">Select Course</option>
+                        <option>BCA</option>
+                        <option>BBA</option>
+                        <option>B.COM</option>
+                    </select>
+
+                    <br><br>
+
+                    <label>Gender:</label><br>
+
+                    <input type="radio" name="gender"
+                           value="Male" required> Male
+
+                    <input type="radio" name="gender"
+                           value="Female"> Female
+
+                    <input type="radio" name="gender"
+                           value="Other"> Other
+
+                    <br><br>
+
+                    <label>Subjects:</label><br>
+
+                    <input type="checkbox" name="subject"
+                           value="Python" checked> Python
+
+                    <input type="checkbox" name="subject"
+                           value="Maths" checked> Maths
+
+                    <input type="checkbox" name="subject"
+                           value="CST" checked> CST
+
+                </div>
+
+                <div class="section">
+
+                    <h2>Subject Marks</h2>
+
+                    <label>Python Marks:</label><br>
+
+                    <input type="number" id="python"
+                           placeholder="Enter marks"
+                           min="0" max="100" required>
+
+                    <br><br>
+
+                    <label>Maths Marks:</label><br>
+
+                    <input type="number" id="maths"
+                           placeholder="Enter marks"
+                           min="0" max="100" required>
+
+                    <br><br>
+
+                    <label>CST Marks:</label><br>
+
+                    <input type="number" id="cst"
+                           placeholder="Enter marks"
+                           min="0" max="100" required>
+
+                </div>
+
+            </div>
+
+            <button type="submit">
+                Calculate Performance
+            </button>
+
+        </form>
+
+        <p id="error"></p>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        alert("Welcome to Student Academic Performance Dashboard");
+
+        var studentName = prompt("Enter your name:");
+
+        if (studentName != null) {
+            document.getElementById("name").value = studentName;
+        }
+
+        function calculatePerformance() {
+
+            var choice = confirm(
+                "Do you want to calculate your academic performance?"
+            );
+
+            if (choice == false) {
+                return;
+            }
+
+            var name = document.getElementById("name").value;
+
+            var id = document.getElementById("id").value;
+
+            var course = document.getElementById("course").value;
+
+            var gender =
+                document.querySelector(
+                    'input[name="gender"]:checked'
+                ).value;
+
+            var subjects = "";
+
+            var checks =
+                document.querySelectorAll(
+                    'input[name="subject"]:checked'
+                );
+
+            for (var i = 0; i < checks.length; i++) {
+                subjects = subjects + checks[i].value + " ";
+            }
+
+            var p = Number(
+                document.getElementById("python").value
+            );
+
+            var m = Number(
+                document.getElementById("maths").value
+            );
+
+            var c = Number(
+                document.getElementById("cst").value
+            );
+
+            var grade;
+
+            document.getElementById("error").innerHTML = "";
+            document.getElementById("result").innerHTML = "";
+
+            if (p < 0 || p > 100 ||
+                m < 0 || m > 100 ||
+                c < 0 || c > 100) {
+
+                document.getElementById("error").innerHTML =
+                    "Error: Marks must be between 0 and 100.";
+
+                return;
+            }
+
+            var total = p + m + c;
+
+            var average = total / 3;
+
+            if (average >= 90) {
+                grade = "A+";
+            }
+            else if (average >= 80) {
+                grade = "A";
+            }
+            else if (average >= 70) {
+                grade = "B";
+            }
+            else if (average >= 60) {
+                grade = "C";
+            }
+            else if (average >= 40) {
+                grade = "D";
+            }
+            else {
+                grade = "Fail";
+            }
+
+            var result =
+                (p >= 40 && m >= 40 && c >= 40)
+                ? "Pass" : "Fail";
+
+            var eligibility =
+                (result == "Pass")
+                ? "Eligible for Next Semester"
+                : "Not Eligible for Next Semester";
+
+            document.getElementById("result").innerHTML =
+
+                "<h2>Performance Report</h2>" +
+
+                "Student Name: " + name + "<br>" +
+
+                "Student ID: " + id + "<br>" +
+
+                "Course: " + course + "<br>" +
+
+                "Gender: " + gender + "<br>" +
+
+                "Subjects: " + subjects + "<br><br>" +
+
+                "Python Marks: " + p + "<br>" +
+
+                "Maths Marks: " + m + "<br>" +
+
+                "CST Marks: " + c + "<br><br>" +
+
+                "Total Marks: " + total + "/300<br>" +
+
+                "Average Marks: " + average.toFixed(2) + "<br>" +
+
+                "Grade: " + grade + "<br>" +
+
+                "Result: " + result + "<br>" +
+
+                eligibility;
+        }
+
+    </script>
+
+</body>
+</html>
